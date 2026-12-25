@@ -1,8 +1,41 @@
-# SourceMint (SRCMNT)
+# The Bait (SRCMNT)
 
-Open-source ERC20 token contract built with Foundry.
+**890,000 coins. No owner. One thief.**
 
-## Contract
+SourceMint is the coin built to be stolen by a quantum computer. 890,000 of its 1,000,000 coins are meant for a contract locked by a secp256k1 key nobody has ever held. If they move, somebody forged a signature, and the alarm trips for good.
+
+Page: https://khalidsaidi.github.io/sourcemint/
+
+> **Status: not armed.** The contract is not on Base mainnet yet and no coins are locked.
+
+## How it works
+
+1. **Pick a Bitcoin block before it exists.** The height is published first.
+2. **Hash that block into a public key.** The contract does this itself, in its constructor. A private key is never part of it.
+3. **Lock the coins.** `Bait` has no owner, admin, upgrade, pause or rescue. `arm()` starts the clock.
+4. **Wait.** `claim(recipient, signature)` pays out everything to whoever can sign as that key. `isBroken()` then says `true` forever.
+
+Any contract can read `isBroken()`. [`AlarmedVault`](src/examples/AlarmedVault.sol) is a small example that stops trusting ordinary keys when it does.
+
+## Check the key yourself
+
+One Python file, no packages, no code shared with the contract:
+
+```bash
+python3 script/verify_key.py <bitcoin height> --contract <bait address> --rpc <rpc url>
+```
+
+It fetches the block header from two explorers, checks its proof of work, rebuilds the key and compares it with the contract.
+
+## The fine print
+
+- The contract is unaudited.
+- The lock is permanent. Nobody can get the coins back.
+- If the coins move, a classical break or a bug could be the cause, not only a quantum computer.
+- If they don't move, that proves nothing. An attacker may hit richer targets first.
+- No promise of value.
+
+## The token
 - Name: `SourceMint`
 - Symbol: `SRCMNT`
 - Decimals: 18
@@ -18,7 +51,7 @@ Open-source ERC20 token contract built with Foundry.
 - `make snapshot`
 - `make coverage`
 
-## Deploy (Sepolia)
+## Deploy the token (Sepolia)
 Set env vars (DO NOT COMMIT THESE):
 
 ```bash

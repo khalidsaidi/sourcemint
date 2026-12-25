@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-state="reading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://mainnet.base.org https://base-rpc.publicnode.com https://base.drpc.org https://ethereum-sepolia-rpc.publicnode.com https://sepolia.drpc.org https://sepolia.gateway.tenderly.co; base-uri 'none'; form-action 'none'">
+<title>The Bait: a coin built to be stolen by a quantum computer</title>
+<meta name="description" content="890,000 coins. No owner. One thief. If they ever move, the alarm trips.">
+<meta name="theme-color" content="#FFC400">
+<link rel="canonical" href="https://khalidsaidi.github.io/sourcemint/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khalidsaidi.github.io/sourcemint/">
+<meta property="og:title" content="A coin built to be stolen by a quantum computer">
+<meta property="og:description" content="890,000 coins. No owner. One thief. If they ever move, the alarm trips.">
+<meta property="og:image" content="https://khalidsaidi.github.io/sourcemint/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Black type on yellow: 890,000 coins. No owner. One thief.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="bait.js" defer></script>
+</head>
+<body>
+<p id="tag" class="tag" hidden></p>
+<main>
+  <section class="poster" aria-label="Status">
+    <h1 id="headline" aria-live="polite"><span>&nbsp;</span><span>&nbsp;</span></h1>
+    <noscript><p class="noscript">SIGNAL LOST. This page needs JavaScript to read the chain.</p></noscript>
+    <p id="line" class="line">Reading the chain.</p>
+    <dl id="facts" class="facts"></dl>
+    <figure class="lock">
+      <div id="bars" class="bars" role="img" aria-label="256 vertical bars, one for each bit of the key. 15 are filled. 241 are untouched."></div>
+      <figcaption>
+        <span id="caption">Each bar is one bit. Each one is harder than the last.</span>
+        <span id="record">15 of 256 filled: <a href="https://blog.projecteleven.com/posts/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date">the public record, April 2026</a></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="idea">
+    <h2>The Bait</h2>
+    <p>SRCMNT is a coin with one job: get stolen. 890,000 of the 1,000,000 go into a contract with no owner and no way out, except one signature.</p>
+  </section>
+
+  <section class="idea">
+    <h2>Nobody Has The Key</h2>
+    <p>It is the same kind of key that guards Bitcoin wallets. This one is hashed from a Bitcoin block, so only the public half was ever made. Don’t trust us. Rebuild it.</p>
+    <dl id="key" class="facts key"></dl>
+    <pre><code id="command"></code></pre>
+    <p class="small"><a href="https://github.com/khalidsaidi/sourcemint/blob/main/script/verify_key.py">Read the script</a></p>
+  </section>
+
+  <section class="idea">
+    <h2>When It Moves</h2>
+    <p>Someone forged the signature. The coins are theirs. This page goes black, and <code>isBroken()</code> says true forever, so any other contract can slam its own door.</p>
+    <p class="small"><a href="?preview=qday">See what that looks like</a></p>
+  </section>
+
+  <section class="idea fine">
+    <h2>The Fine Print</h2>
+    <ul>
+      <li>The contract is unaudited.</li>
+      <li>The lock is permanent. Nobody can get the coins back, including the person who put them there.</li>
+      <li>If the coins move, a quantum computer is one explanation. A classical break or a bug could do it too.</li>
+      <li>If they don’t move, that proves nothing. An attacker may hit richer targets first.</li>
+      <li>SRCMNT comes with no promise of value. This is not an investment.</li>
+    </ul>
+  </section>
+</main>
+<footer><a href="about/">Contracts, code and contact</a></footer>
+</body>
+</html>
