@@ -4,7 +4,7 @@ window.BAIT_CONFIG = {
     chainId: 8453,
     explorer: "https://basescan.org",
     token: "0x914F6b6a0DaD39A3CB932dcf4D1af885C7c08EeB",
-    bait: null,
+    bait: "0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d",
     rpcs: ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org"],
   },
   sepolia: {

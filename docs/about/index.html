@@ -266,7 +266,7 @@ footer .mono{font-size:.78rem}
           <p class="links"><a href="https://sepolia.etherscan.io/address/0x8c2b67ea395824cc069f5e13b1d80e6016751a4a#code">Verified source on Etherscan</a></p>
         </div>
       </div>
-      <p style="margin-top:18px"><a href="../">The Bait</a>, a separate contract meant to hold the 890,000 treasury coins behind a key nobody has, is not deployed on Base yet. Its address will be listed here when it is.</p>
+      <p style="margin-top:18px"><a href="../">The Bait</a>, a separate contract with no owner, holds the former treasury on Base: <code style="overflow-wrap:anywhere">0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d</code> (<a href="https://basescan.org/address/0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d">BaseScan</a>).</p>
       <p style="margin-top:16px">Any address not listed here is not SourceMint.</p>
     </div>
   </section>
@@ -277,14 +277,14 @@ footer .mono{font-size:.78rem}
       <h2>Where the supply sits</h2>
       <div class="splitbar" role="img" aria-label="Supply split: 89 percent treasury, 10 percent rewards, 1 percent liquidity"><i class="a"></i><i class="b"></i><i class="c"></i></div>
       <p class="splitkey"><span class="a"><i></i>Treasury · 890,000 (89%)</span><span class="b"><i></i>Rewards · 100,000 (10%)</span><span class="c"><i></i>Liquidity · 10,000 (1%)</span></p>
-      <p class="note">This is the original allocation, fixed on 2026-08-27. Rewards sent since then reduce the rewards wallet; <a href="https://github.com/khalidsaidi/sourcemint/blob/main/rewards/ledger.json">the ledger</a> and the chain carry the current balances.</p>
+      <p class="note">This is the original allocation, fixed on 2026-08-27. On 2026-12-26 the whole treasury was <a href="https://basescan.org/tx/0xcaffb9d2fc9de5d457eaffcc77f7b93871531e2ebca331c26789be73081a3c33">locked in The Bait</a> for good, so the treasury wallet is now empty. Rewards sent since then reduce the rewards wallet; <a href="https://github.com/khalidsaidi/sourcemint/blob/main/rewards/ledger.json">the ledger</a> and the chain carry the current balances.</p>
       <table class="treasury">
         <thead><tr><th>Wallet</th><th>Address</th><th>Balance</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr>
             <td>Treasury (deployer)</td>
             <td class="mono"><a href="https://basescan.org/address/0x497d34b1d0790f374B32467093d303533399c819">0x497d34b1d0790f374B32467093d303533399c819</a></td>
-            <td>890,000</td>
+            <td>0 (890,000 locked in The Bait)</td>
             <td>Long-term treasury</td>
           </tr>
           <tr>

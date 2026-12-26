@@ -57,6 +57,15 @@
       "to": "0x7Be179c6Aa4cD1C4B3cDFbeF574c955DABa2c70c",
       "amount": "1500",
       "reason": "Contributor reward to @Chandain for issue #10 (https://github.com/khalidsaidi/sourcemint/issues/10), reporting that the verifier returned success on transfer history it had never read: history was indexed by wallet nonce, which only moves when a project wallet signs, so a delegated transferFrom and its return passed through blocks that were never examined and left no trace once the allowance was revoked. Reproduced by @gjwang and fixed in pull request #13 (https://github.com/khalidsaidi/sourcemint/pull/13), merged 2026-11-16, which replaced nonce sampling with a continuous scan to a fixed head. Recognition for finding a correctness defect in the script this project's claims rest on."
+    },
+    {
+      "tx": "0xcaffb9d2fc9de5d457eaffcc77f7b93871531e2ebca331c26789be73081a3c33",
+      "date": "2026-12-26",
+      "from": "0x497d34b1d0790f374B32467093d303533399c819",
+      "to": "0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d",
+      "amount": "890000",
+      "reason": "The Bait: the entire treasury locked in an ownerless contract behind a secp256k1 key derived from the hash of Bitcoin block 981624, for which no private key was ever generated. The transfer is permanent: nobody, including the project, can withdraw it. If the coins ever leave, someone produced a signature for a key nobody holds. Armed in tx 0x02afa555267bf2102ec722d8f855613c641888f1cf0863d6b575b14e7b7a9a08.",
+      "ref": "https://basescan.org/tx/0xcaffb9d2fc9de5d457eaffcc77f7b93871531e2ebca331c26789be73081a3c33"
     }
   ]
 }
