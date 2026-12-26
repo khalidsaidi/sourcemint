@@ -48,10 +48,10 @@ To deploy `Bait`, add `--skip-simulation` so the node sets the gas limit. Foundr
 
 SRCMNT is a fixed-supply ERC-20 on Base: 1,000,000 coins, minted once, no owner, no ICO, no token sale.
 
-| Coins | Where they went |
+| Coins | Allocation |
 | --- | --- |
 | 890,000 | Locked for good in the Bait |
-| 100,000 | Rewards for merged contributions ([policy](REWARDS.md)) |
+| 100,000 | Set aside to reward merged contributions ([policy](REWARDS.md)) |
 | 10,000 | Public ETH/SRCMNT pool on Aerodrome |
 
 Every transfer out of a project wallet is listed with its reason in [`rewards/ledger.json`](rewards/ledger.json), and [CI checks that list against the chain](.github/workflows/ledger.yml). A missing entry fails the build in public. [Check it in your browser](https://srcmnt.xyz/verify.html), or read [how it works](docs/verification.md).
