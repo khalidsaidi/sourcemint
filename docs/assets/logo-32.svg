@@ -1,15 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512" role="img" aria-label="SourceMint logo">
-  <defs>
-    <linearGradient id="g" x1="80" y1="40" x2="440" y2="472" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0b1220"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
-    </linearGradient>
-  </defs>
-  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#g)"/>
-  <path d="M160 326c0 46 34 78 96 78s96-32 96-78c0-30-18-52-54-64l-56-19c-14-5-22-12-22-22 0-15 14-26 36-26 25 0 39 11 44 33h56c-7-50-43-78-98-78-56 0-92 30-92 76 0 31 19 53 56 66l55 18c14 4 22 11 22 22 0 16-15 27-39 27-27 0-43-12-48-33h-56z"
-        fill="#ffffff"/>
-  <path d="M256 92c-60 0-108 49-108 110v14h56v-14c0-30 24-54 52-54s52 24 52 54v14h56v-14c0-61-48-110-108-110z"
-        fill="#ffffff" opacity="0.9"/>
-</svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512" role="img" aria-label="SourceMint logo: an S that is also a fishhook"><circle cx="256" cy="256" r="256" fill="#FFC400"/><g transform="translate(-18 0)"><path d="M338 158A64 64 0 0 0 274 94A64 64 0 0 0 274 222A98 98 0 1 1 176 320V312" fill="none" stroke="#0B0B0B" stroke-width="62"/><path d="M145 320V206L237 306H207V320Z" fill="#0B0B0B"/></g></svg>
