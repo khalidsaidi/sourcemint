@@ -55,12 +55,13 @@ verify". They are now distinct:
 
 ## What this costs, and for how long
 
-At 1,000 blocks per page — the largest range free keyless endpoints serve —
-the token's history is about 16,300 requests and an hour.
+At 10,000 blocks per page, the largest range the free keyless endpoint serves,
+a complete pass on 26 December 2026 took about 3,300 requests and 26 minutes in
+CI. If the endpoint refuses that size, the scan drops to 1,000 blocks per page.
 
-Base produces roughly 317,000 blocks a day, so that grows by about eight
-minutes of scanning every week. Extrapolated, a complete pass passes GitHub
-Actions' six-hour job limit within about a year of 2026-11-16.
+Base was producing roughly 430,000 blocks a day that month, which adds two to
+three minutes of scanning every week. At that rate a pass outgrows the
+workflow's two-hour budget in about nine months.
 
 This is a known limit, not a solved problem. When it binds, the options are a
 keyed endpoint with larger ranges, or a committed checkpoint of the last
@@ -76,8 +77,9 @@ for "every run trusts the last one", and should not be done quietly.
 | No source could supply the history | 2 |
 
 Exit 2 is never an accounting finding. A source outage is an outage, and since
-each run re-derives the whole history rather than a delta, a deferred check
-loses nothing. A violation already found is never downgraded to exit 2 by a
+each run re-derives the whole history rather than a delta, a later run
+loses nothing. CI still turns red on it, with a message that says the check did
+not finish: a green badge means the whole history was read. A violation already found is never downgraded to exit 2 by a
 later outage.
 
 Amounts are compared in integer wei; a discrepancy of one base unit fails.
@@ -108,8 +110,8 @@ mint events and transfers out of project wallets must match the ledger.
 | Environment setting | Default | Purpose |
 | --- | --- | --- |
 | `BASE_HISTORY_BLOCK_SPAN` | `10000` | Maximum blocks per log request |
-| `BASE_HISTORY_MAX_REQUESTS` | `2048` | Shared request budget, including wire retries and state reads |
-| `BASE_HISTORY_TIMEOUT` | `300` | Deadline in seconds, checked around RPC operations and retry delays |
+| `BASE_HISTORY_MAX_REQUESTS` | `30000` | Shared request budget, including wire retries and state reads |
+| `BASE_HISTORY_TIMEOUT` | `5400` | Deadline in seconds, checked around RPC operations and retry delays |
 | `BASE_HISTORY_MAX_RESPONSE_BYTES` | `8388608` | Maximum response body per request |
 | `BASE_HISTORY_MAX_LOGS_PER_PAGE` | `10000` | A page at this known/suspected result cap is incomplete |
 | `BASE_HISTORY_MAX_LOGS` | `100000` | Maximum retained events across accepted pages |
