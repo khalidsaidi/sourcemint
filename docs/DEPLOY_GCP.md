@@ -1,5 +1,31 @@
 # GCP Cloud Build (CI + Manual Deploy)
 
+## Website hosting
+
+> **Pushing to `main` does not publish the site.** Firebase Hosting serves
+> srcmnt.xyz and is deployed by hand. A green CI run says the repository is
+> correct, not that the site is. `make site-status` compares the two;
+> `make deploy` publishes and then re-checks.
+>
+> This went wrong once: the supply figure was corrected in the repository on
+> 2026-10-28 and the live site kept showing the old number until 2026-10-31,
+> because the commit was mistaken for a deployment. GitHub Pages was also
+> still enabled and still reporting successful builds for the same domain,
+> which made the mistake easy; it has since been turned off, so Firebase is
+> the only path.
+
+The static website in `docs/` is deployed to Firebase Hosting in project
+`sourcemint-prod-260210-28679`:
+
+```bash
+firebase deploy --only hosting --project sourcemint-prod-260210-28679
+```
+
+The `srcmnt.xyz` custom domain must be connected to the Firebase Hosting site
+before it stops serving the existing GitHub Pages deployment. Keep the
+GitHub Pages source configured until the Firebase custom domain has an active
+certificate and the homepage, whitepaper, and Firebase's native `/__/auth/action` handler have been checked.
+
 This repo uses **GCP-only automation**:
 - CI on push to `main` (no secrets used)
 - Manual-only deploy trigger for Base mainnet (secrets from Secret Manager)

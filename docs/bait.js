@@ -23,6 +23,11 @@ const LINE = {
   lost: ["The chain isn’t answering.", "That tells you nothing either way."],
 };
 
+// The old homepage lives at /about now. Send its section links there (the ledger cites one).
+if (["purpose", "contracts", "treasury", "roadmap", "contact"].includes(location.hash.slice(1))) {
+  location.replace("about/" + location.hash);
+}
+
 const params = new URLSearchParams(location.search);
 const network = params.get("network") === "sepolia" ? "sepolia" : "base";
 const config = window.BAIT_CONFIG[network];
