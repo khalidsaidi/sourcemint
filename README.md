@@ -22,6 +22,7 @@ Any contract can read `isBroken()`. [`AlarmedVault`](src/examples/AlarmedVault.s
 One Python file, no packages, no code shared with the contract:
 
 ```bash
+git clone https://github.com/khalidsaidi/sourcemint && cd sourcemint
 python3 script/verify_key.py 981624 --contract 0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d --rpc https://mainnet.base.org
 ```
 
@@ -97,6 +98,7 @@ Deployment artifacts:
 ## Deployments
 - Base Mainnet (8453): `0x914F6b6a0DaD39A3CB932dcf4D1af885C7c08EeB` (GA)
   - Verified: https://basescan.org/address/0x914f6b6a0dad39a3cb932dcf4d1af885c7c08eeb#code
+- The Bait, Base Mainnet (8453): [`0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d`](https://basescan.org/address/0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d)
 - Sepolia (11155111): `0x8c2B67EA395824Cc069F5e13b1d80E6016751a4A` (testnet)
 
 ## Ledger verification coverage

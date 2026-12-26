@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SourceMint (SRCMNT) — fixed-supply ERC-20 on Base</title>
-<meta name="description" content="SourceMint (SRCMNT): contribution, minted. A fixed-supply ERC-20 on Base that is never sold — tokens move only as recognition for open-source contributions, verified by code.">
+<meta name="description" content="Official contracts, treasury, ledger and contact for SourceMint (SRCMNT), a fixed-supply ERC-20 on Base. 890,000 of its 1,000,000 coins are locked in The Bait.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://srcmnt.xyz/about/">
 <meta property="og:title" content="SourceMint (SRCMNT)">
-<meta property="og:description" content="Contribution, minted. A fixed-supply ERC-20 on Base, never sold — earned by contributing, accounted for by code.">
+<meta property="og:description" content="Official contracts, treasury, ledger and contact for SourceMint, a fixed-supply ERC-20 on Base.">
 <meta property="og:image" content="https://srcmnt.xyz/assets/logo-256.png">
 <meta property="og:url" content="https://srcmnt.xyz/about/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,7 +187,7 @@ footer .mono{font-size:.78rem}
       <div>
         <p class="eyebrow">Open-source token · Base mainnet</p>
         <h1>Contribution,<br>minted.</h1>
-        <p class="thesis">SourceMint (SRCMNT) is an experiment in accounting for open-source contribution on-chain: a fixed-supply ERC-20 with no ICO and no token sale. Supply enters circulation as contributor rewards, every treasury movement is ledgered and code-verified — and the token trades freely.</p>
+        <p class="thesis">SourceMint (SRCMNT) is an experiment in accounting for open-source contribution on-chain: a fixed-supply ERC-20 with no ICO and no token sale. Of its 1,000,000 coins, 890,000 are locked for good in <a href="../">The Bait</a>. The rest fund contributor rewards and a small public pool. Every movement out of a project wallet is ledgered and checked by code.</p>
       </div>
 
       <aside class="specimen" aria-label="Token specimen">
@@ -215,12 +215,12 @@ footer .mono{font-size:.78rem}
     <div class="wrap">
       <p class="sec-label">Mission</p>
       <h2>Make contribution count, on-chain</h2>
-      <p>Open source runs on work that is rarely visible and almost never accounted for. SourceMint is a small, honest experiment against that: a token whose only distribution channel is contribution to the project itself, with every movement recorded, reasoned, and machine-verified.</p>
+      <p>Open source runs on work that is rarely visible and almost never accounted for. SourceMint is a small, honest experiment against that: a token given out as rewards for contributing to the project, with every movement out of a project wallet recorded, explained and checked by code.</p>
       <p>The full picture — contract properties, supply and distribution, the accounting method, governance, roadmap and risks — is set out in the <a href="../whitepaper.html"><b>project overview</b></a>.</p>
       <div class="threes">
         <div>
           <h3>Earned first, traded freely</h3>
-          <p>No ICO, no airdrop. Supply enters circulation as rewards to people whose contributions were merged, under a <a href="https://github.com/khalidsaidi/sourcemint/blob/main/REWARDS.md">public reward policy</a>. Once out, SRCMNT is an ordinary ERC-20 — holders trade it as they wish, and any treasury liquidity provision is ledgered like every other movement.</p>
+          <p>No ICO, no airdrop. Coins reach people as rewards for merged contributions, under a <a href="https://github.com/khalidsaidi/sourcemint/blob/main/REWARDS.md">public reward policy</a>. Once out, SRCMNT is an ordinary ERC-20 — holders trade it as they wish, and any treasury liquidity provision is ledgered like every other movement.</p>
         </div>
         <div>
           <h3>Accounted, provably</h3>
@@ -279,13 +279,13 @@ footer .mono{font-size:.78rem}
       <p class="splitkey"><span class="a"><i></i>Treasury · 890,000 (89%)</span><span class="b"><i></i>Rewards · 100,000 (10%)</span><span class="c"><i></i>Liquidity · 10,000 (1%)</span></p>
       <p class="note">This is the original allocation, fixed on 2026-08-27. On 2026-12-26 the whole treasury was <a href="https://basescan.org/tx/0xcaffb9d2fc9de5d457eaffcc77f7b93871531e2ebca331c26789be73081a3c33">locked in The Bait</a> for good, so the treasury wallet is now empty. Rewards sent since then reduce the rewards wallet; <a href="https://github.com/khalidsaidi/sourcemint/blob/main/rewards/ledger.json">the ledger</a> and the chain carry the current balances.</p>
       <table class="treasury">
-        <thead><tr><th>Wallet</th><th>Address</th><th>Balance</th><th>Purpose</th></tr></thead>
+        <thead><tr><th>Wallet</th><th>Address</th><th>Allocated</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr>
             <td>Treasury (deployer)</td>
             <td class="mono"><a href="https://basescan.org/address/0x497d34b1d0790f374B32467093d303533399c819">0x497d34b1d0790f374B32467093d303533399c819</a></td>
-            <td>0 (890,000 locked in The Bait)</td>
-            <td>Long-term treasury</td>
+            <td>890,000</td>
+            <td>Empty. Locked for good in <a href="../">The Bait</a></td>
           </tr>
           <tr>
             <td>Rewards</td>
@@ -321,7 +321,7 @@ footer .mono{font-size:.78rem}
         </div>
         <div>
           <p class="when">Q4 2026 · in progress</p>
-          <p>Distribute rewards to contributors as work is merged; open reward-allocation discussion on GitHub; publish periodic treasury reports on this page.</p>
+          <p>Treasury locked in The Bait (done, 26 December). Rewards go to contributors as work is merged.</p>
         </div>
         <div>
           <p class="when">2027</p>
