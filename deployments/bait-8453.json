@@ -1,0 +1,12 @@
+{
+  "chainId": 8453,
+  "bait": "0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d",
+  "token": "0x914F6b6a0DaD39A3CB932dcf4D1af885C7c08EeB",
+  "bitcoinHeight": 981624,
+  "bitcoinHash": "0x0000000000000000000020e684517fe0770b6ec41df5b2c1e44e7b7c21ed5087",
+  "keyAddress": "0x6e0F2D1Bb6e7Fac9092B82ee514f5862aB1B6866",
+  "deployTx": "0x76c5e56ead3dee09c4fc531526e09376e123dd2e07191e7c916fbb08ac0eed31",
+  "lockTx": "0xcaffb9d2fc9de5d457eaffcc77f7b93871531e2ebca331c26789be73081a3c33",
+  "armTx": "0x02afa555267bf2102ec722d8f855613c641888f1cf0863d6b575b14e7b7a9a08",
+  "armedAtUnix": 1798250905
+}

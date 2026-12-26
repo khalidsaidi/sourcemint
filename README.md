@@ -2,11 +2,11 @@
 
 **890,000 coins. No owner. One thief.**
 
-SourceMint is the coin built to be stolen by a quantum computer. 890,000 of its 1,000,000 coins are meant for a contract locked by a secp256k1 key nobody has ever held. If they move, somebody forged a signature, and the alarm trips for good.
+SourceMint is the coin built to be stolen by a quantum computer. 890,000 of its 1,000,000 coins sit in a contract locked by a secp256k1 key nobody has ever held. If they move, somebody forged a signature, and the alarm trips for good.
 
 Page: https://srcmnt.xyz
 
-> **Status: not armed.** The contract is not on Base mainnet yet and no coins are locked.
+> **Status: armed on Base since 26 December 2026.** Contract: [`0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d`](https://basescan.org/address/0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d). Key: Bitcoin block 981624. Every transaction: [`deployments/bait-8453.json`](deployments/bait-8453.json).
 
 ## How it works
 
@@ -22,7 +22,7 @@ Any contract can read `isBroken()`. [`AlarmedVault`](src/examples/AlarmedVault.s
 One Python file, no packages, no code shared with the contract:
 
 ```bash
-python3 script/verify_key.py <bitcoin height> --contract <bait address> --rpc <rpc url>
+python3 script/verify_key.py 981624 --contract 0x764009F0b702b1D8a233452ea1c4701A5Dd8e68d --rpc https://mainnet.base.org
 ```
 
 It fetches the block header from two explorers, checks its proof of work, rebuilds the key and compares it with the contract.
