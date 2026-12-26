@@ -7,6 +7,12 @@ name: Ledger
 
 permissions: {}
 
+# A newer push supersedes an older scan; overlapping scans only throttle
+# each other at the shared public endpoint.
+concurrency:
+  group: ledger-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: ["main"]
@@ -33,11 +39,11 @@ jobs:
         run: |
           python3 script/ledger_schema.py
           python3 -B -m unittest discover -s script -p 'test_*.py'
-      # Proving nothing is MISSING means reading all ~16.3M blocks since
-      # deployment: over an hour against free endpoints, and growing. That is
-      # not a per-pull-request cost, so a PR confirms every entry is real and
-      # the balances add up (about a second), and the full scan runs on main
-      # and on the weekly schedule. The fast mode prints what it did not check.
+      # Proving nothing is MISSING means reading every block since deployment,
+      # which takes thousands of requests against free endpoints. That is not a
+      # per-pull-request cost, so a PR confirms every entry is real and the
+      # balances add up (about a second), and the full scan runs on main and on
+      # the weekly schedule. The fast mode prints what it did not check.
       - name: Verify ledger against Base mainnet
         env:
           BASE_VERIFY_SCOPE: ${{ github.event_name == 'pull_request' && 'entries' || 'full' }}
@@ -47,9 +53,7 @@ jobs:
           BASE_LOGS_RPC_URL: https://base.gateway.tenderly.co
           # Shared runner egress gets throttled where a laptop does not.
           BASE_RPC_MIN_INTERVAL: "0.25"
-          # A complete pass is ~16,300 pages since deployment, so at the pace
-          # above it needs well over an hour and grows with the chain. Give it
-          # room rather than let every run defer without verifying anything.
+          # The pass grows with the chain; see docs/verification.md.
           BASE_HISTORY_TIMEOUT: "7200"
         run: |
           set +e
@@ -60,10 +64,11 @@ jobs:
             echo "Ledger verified against Base mainnet."
             exit 0
           elif [ "$code" -eq 2 ]; then
-            # Incomplete coverage is not an accounting finding. Every run
-            # starts again from deployment and reports its actual coverage.
-            echo "::warning title=Ledger not verified::History or snapshot could not be verified within source/resource limits; deferring."
-            exit 0
+            # Not an accounting finding, but not a pass either. A green badge
+            # has to mean the check finished, so an unfinished one is red and
+            # says why. Several runs in late 2026 were green and unfinished.
+            echo "::error title=Ledger not verified::The history could not be read in full. This says nothing about the accounting; re-run the job."
+            exit 1
           else
             echo "::error title=Accounting violation::A project-wallet movement is unaccounted for in rewards/ledger.json."
             exit 1

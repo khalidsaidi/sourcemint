@@ -135,6 +135,21 @@ class HistoryScan(unittest.TestCase):
         self.assertEqual([(int(p['fromBlock'], 16), int(p['toBlock'], 16)) for p in pages],
                          [(1, 10), (11, 20), (21, 27)])
 
+    def test_refused_page_size_falls_back_without_skipping_a_block(self):
+        node = Node(head=25000)
+        def picky(payload, endpoint=None):
+            f = payload['params'][0] if payload['method'] == 'eth_getLogs' else None
+            if f and int(f['toBlock'], 16) - int(f['fromBlock'], 16) + 1 > v.SAFE_SPAN:
+                return {'jsonrpc': '2.0', 'id': 1, 'error': {'code': -32602, 'message': 'invalid params'}}
+            return node(payload, endpoint)
+        code, output = run(picky)
+        self.assertEqual(code, 0, output)
+        pages = [x[0]['params'][0] for x in node.calls if x[0]['method'] == 'eth_getLogs']
+        covered = [(int(p['fromBlock'], 16), int(p['toBlock'], 16)) for p in pages]
+        self.assertEqual(covered[0][0], 1)
+        self.assertEqual(covered[-1][1], 25000)
+        self.assertTrue(all(a[1] + 1 == b[0] for a, b in zip(covered, covered[1:])))
+
     def test_earlier_confirmed_violation_survives_later_page_outage(self):
         node = Node(roundtrip=True)
         node.fail_start = 201

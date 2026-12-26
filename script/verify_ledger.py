@@ -50,6 +50,7 @@ LEDGER_PATH = Path(__file__).resolve().parent.parent / "rewards" / "ledger.json"
 DEPLOYMENT_BLOCK = 41988939
 LOGS_RPC_URL = os.environ.get(
     "BASE_LOGS_RPC_URL", "https://base.gateway.tenderly.co")
+SAFE_SPAN = 1000
 DECIMALS = 10**18
 ZERO_ADDRESS = "0x" + "00" * 20
 # Approval(address indexed owner, address indexed spender, uint256 value)
@@ -68,6 +69,10 @@ TOTAL_SUPPLY_SELECTOR = "0x18160ddd"
 
 class SourceUnavailable(Exception):
     """Every data source failed; we cannot say anything about the ledger."""
+
+class RpcRefused(SourceUnavailable):
+    """The endpoint answered, and the answer was a JSON-RPC error."""
+
 
 class AccountingViolation(Exception):
     pass
@@ -349,17 +354,15 @@ def derive_transfers(token: str, wallets, chain_id=8453):
     proofs. Budgets or bad responses leave explicit incomplete coverage.
     """
     try:
-        # 1,000 is the largest eth_getLogs range the free, keyless endpoints
-        # allow; 10,000 is refused outright ("Block range too large: maximum
-        # 1000 blocks without an access key"), which would leave every run
-        # covering zero blocks and reporting itself inconclusive forever.
-        span = int(os.environ.get("BASE_HISTORY_BLOCK_SPAN", "1000"))
+        # The logs endpoint serves 10,000 blocks per request today. It used to
+        # refuse more than 1,000 without a key and may do so again, so a
+        # refused page is retried at SAFE_SPAN rather than ending the run.
+        span = int(os.environ.get("BASE_HISTORY_BLOCK_SPAN", "10000"))
         log_cap = int(os.environ.get("BASE_HISTORY_MAX_LOGS_PER_PAGE", "10000"))
         total_log_cap = int(os.environ.get("BASE_HISTORY_MAX_LOGS", "100000"))
-        # Covering the token's whole life takes one request per span. That is
-        # about 16,300 today and grows with the chain, so the budget has to
-        # exceed it or the run is honest-but-useless. See docs/verification.md
-        # on why this does not scale indefinitely.
+        # Covering the token's whole life takes one request per span, and the
+        # chain keeps growing, so the budget has to exceed that or the run is
+        # honest-but-useless. See docs/verification.md for the current cost.
         budget = RpcBudget(
             int(os.environ.get("BASE_HISTORY_MAX_REQUESTS", "30000")),
             float(os.environ.get("BASE_HISTORY_TIMEOUT", "5400")),
@@ -394,10 +397,16 @@ def derive_transfers(token: str, wallets, chain_id=8453):
     try:
         while cursor <= head:
             end = min(head, cursor + span - 1)
-            logs = _request(budget, "eth_getLogs", [{
-                "address": token, "topics": [TRANSFER_TOPIC],
-                "fromBlock": hex(cursor), "toBlock": hex(end),
-            }], LOGS_RPC_URL)
+            try:
+                logs = _request(budget, "eth_getLogs", [{
+                    "address": token, "topics": [TRANSFER_TOPIC],
+                    "fromBlock": hex(cursor), "toBlock": hex(end),
+                }], LOGS_RPC_URL)
+            except RpcRefused:
+                if span <= SAFE_SPAN:
+                    raise
+                span = SAFE_SPAN  # same cursor, smaller page: nothing is skipped
+                continue
             # A provider cap may mean an incomplete array even with HTTP200.
             # Do not accept a capped page as complete or advance its cursor.
             if len(logs) >= log_cap:
@@ -504,7 +513,7 @@ def _rpc_result(response, method):
         raise SourceUnavailable(f"{method}: invalid jsonrpc or id")
 
     if "error" in response:
-        raise SourceUnavailable(f"{method} RPC response failed: {response['error']}")
+        raise RpcRefused(f"{method} RPC response failed: {response['error']}")
     if "result" not in response:
         raise SourceUnavailable(f"{method} RPC result field missing")
 
@@ -609,8 +618,8 @@ def verify_entries_only(ledger, token) -> int:
     """Confirm every ledger entry is real, without claiming the ledger is whole.
 
     Proving nothing is *missing* means reading every block since deployment —
-    about 16,300 requests and over an hour against free endpoints, which is
-    not a per-pull-request cost. This answers the cheaper question instead:
+    thousands of requests against free endpoints, which is not a
+    per-pull-request cost. This answers the cheaper question instead:
     does each entry name a real, successful transfer of that amount to that
     address, and do the balances and total supply still add up?
 

@@ -76,8 +76,9 @@ for "every run trusts the last one", and should not be done quietly.
 | No source could supply the history | 2 |
 
 Exit 2 is never an accounting finding. A source outage is an outage, and since
-each run re-derives the whole history rather than a delta, a deferred check
-loses nothing. A violation already found is never downgraded to exit 2 by a
+each run re-derives the whole history rather than a delta, a later run
+loses nothing. CI still turns red on it, with a message that says the check did
+not finish: a green badge means the whole history was read. A violation already found is never downgraded to exit 2 by a
 later outage.
 
 Amounts are compared in integer wei; a discrepancy of one base unit fails.
@@ -108,8 +109,8 @@ mint events and transfers out of project wallets must match the ledger.
 | Environment setting | Default | Purpose |
 | --- | --- | --- |
 | `BASE_HISTORY_BLOCK_SPAN` | `10000` | Maximum blocks per log request |
-| `BASE_HISTORY_MAX_REQUESTS` | `2048` | Shared request budget, including wire retries and state reads |
-| `BASE_HISTORY_TIMEOUT` | `300` | Deadline in seconds, checked around RPC operations and retry delays |
+| `BASE_HISTORY_MAX_REQUESTS` | `30000` | Shared request budget, including wire retries and state reads |
+| `BASE_HISTORY_TIMEOUT` | `5400` | Deadline in seconds, checked around RPC operations and retry delays |
 | `BASE_HISTORY_MAX_RESPONSE_BYTES` | `8388608` | Maximum response body per request |
 | `BASE_HISTORY_MAX_LOGS_PER_PAGE` | `10000` | A page at this known/suspected result cap is incomplete |
 | `BASE_HISTORY_MAX_LOGS` | `100000` | Maximum retained events across accepted pages |
