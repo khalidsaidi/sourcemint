@@ -31,9 +31,16 @@ a:hover { text-decoration-thickness: 4px; }
 
 .poster { min-height: 100vh; min-height: calc(100svh - var(--tag)); padding: var(--pad); display: flex; flex-direction: column; }
 
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; font-weight: 700; font-size: 26px; line-height: 1; }
+.brand span { font: 500 14px/1 "Martian Mono", monospace; }
+.brand a { margin-left: auto; font-size: 18px; }
+.hook { display: block; height: 60px; width: auto; aspect-ratio: 258 / 386; }
+.hook.big { position: absolute; right: calc(2 * var(--pad)); top: 50%; height: min(76svh, 48vw); transform: translateY(-50%); }
+.bait { position: relative; }
+
 h1, h2 { font-family: "Archivo Expanded", "Arial Black", sans-serif; font-weight: 900; text-transform: uppercase; }
 h1 {
-  font-size: min(calc((100vw - 2 * var(--pad)) / var(--em)), calc(74svh / var(--lines)));
+  font-size: min(calc((100vw - 2 * var(--pad)) / var(--em)), calc((74svh - 84px) / var(--lines)));
   line-height: 0.8; margin-left: -0.035em; padding-top: 0.04em;
 }
 h1 span { display: block; white-space: nowrap; }
@@ -61,6 +68,7 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 .idea { min-height: 100vh; min-height: 100svh; padding: 12svh var(--pad); display: flex; flex-direction: column; justify-content: center; }
 h2 { font-size: clamp(42px, 10.4vw, 168px); line-height: 0.86; margin-left: -0.03em; text-wrap: balance; }
 .idea > p:not(.small) { margin-top: 0.9em; max-width: 27em; font-size: clamp(22px, 2.7vw, 38px); line-height: 1.25; font-weight: 600; }
+.bait h2, .idea.bait > p:not(.small) { max-width: 56vw; }
 .idea p code { font: 700 0.84em "Martian Mono", monospace; }
 .idea .small { margin-top: 24px; font-weight: 700; }
 .key { flex-direction: column; margin-top: 40px; }
@@ -78,7 +86,13 @@ footer { padding: var(--pad); font-weight: 700; }
 .plain .addr { font: 500 14px/1.5 "Martian Mono", monospace; overflow-wrap: anywhere; }
 
 @media (max-width: 1100px) { .bars { grid-template-columns: repeat(128, minmax(0, 1fr)); row-gap: 8px; } }
+@media (max-width: 800px) {
+  .hook.big { position: static; transform: none; height: 38svh; align-self: flex-start; margin-bottom: 32px; }
+  .bait h2, .idea.bait > p:not(.small) { max-width: none; }
+}
 @media (max-width: 600px) {
+  .hook { height: 48px; }
+  .brand { font-size: 22px; gap: 11px; margin-bottom: 18px; }
   .bars { grid-template-columns: repeat(64, minmax(0, 1fr)); row-gap: 6px; min-height: 200px; }
   .facts { flex-direction: column; font-size: 13px; }
   .tag a { display: inline-block; margin-left: 0; }
