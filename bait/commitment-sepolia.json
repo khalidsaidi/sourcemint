@@ -1,0 +1,8 @@
+{
+  "purpose": "Sepolia rehearsal of the bait key ceremony. Not the mainnet key.",
+  "bitcoinHeight": 981615,
+  "bitcoinTipWhenCommitted": 981612,
+  "committedAtUtc": "2026-12-25T23:50:29Z",
+  "domain": "SourceMint.Bait.v1",
+  "rule": "seed = the Bitcoin block hash at bitcoinHeight, as block explorers print it. For counter = 0,1,2...: x = keccak256(abi.encode(keccak256(domain), seed, counter)). Take the first x below the field prime with a point on secp256k1. Use the even y."
+}

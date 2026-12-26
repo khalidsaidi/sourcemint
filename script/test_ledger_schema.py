@@ -69,7 +69,7 @@ class SiteMatchesLedger(unittest.TestCase):
     def test_published_allocation_matches_the_ledger(self):
         import re
         root = Path(__file__).resolve().parent.parent
-        html = (root / "docs" / "index.html").read_text()
+        html = (root / "docs" / "about" / "index.html").read_text()
 
         allocated = {}
         for e in REAL["entries"]:
