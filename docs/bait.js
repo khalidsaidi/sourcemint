@@ -18,7 +18,7 @@ const HEADLINE = {
 };
 const LINE = {
   unarmed: ["The trap is built.", "The bait isn’t in it yet."],
-  still: ["890,000 coins.", "No owner.", "One thief."],
+  still: ["890,000 coins.", "No owner.", "One thief: a quantum computer."],
   qday: ["The lock opened.", "The bait is gone."],
   lost: ["The chain isn’t answering.", "That tells you nothing either way."],
 };
@@ -212,7 +212,7 @@ function drawKey(key) {
       ["Key address", key.address, `${config.explorer}/address/${key.address}`],
     ]);
     $("command").textContent =
-      `python3 script/verify_key.py ${key.height} \\\n  --contract ${config.bait} \\\n  --rpc ${config.rpcs[0]}`;
+      `git clone https://github.com/khalidsaidi/sourcemint\ncd sourcemint\npython3 script/verify_key.py ${key.height} \\\n  --contract ${config.bait} \\\n  --rpc ${config.rpcs[0]}`;
   } else {
     facts($("key"), [["Key", config.bait ? "could not be read just now" : "not made yet"]]);
     $("command").textContent = "python3 script/verify_key.py <bitcoin block height>";

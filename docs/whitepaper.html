@@ -39,6 +39,7 @@ p code,td code{background:var(--card);border:1px solid var(--line);border-radius
 .toc ol{margin:6px 0 0 20px}.toc li{margin-bottom:4px}
 .note{border-left:3px solid var(--mint);padding-left:18px;color:var(--dim);margin:20px 0}
 footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);border-top:1px solid var(--line);padding:22px 0 56px;margin-top:44px}
+@media(max-width:700px){table{display:block;overflow-x:auto}p code,li code{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@ footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);
 <article>
 <h1>SourceMint: project overview</h1>
 <p class="standfirst">A fixed-supply ERC-20 on Base whose treasury accounting is enforced by continuous integration.</p>
-<p class="meta">Version 1.0 · 5 September 2026 · Khalid Saidi · <a href="https://srcmnt.xyz">srcmnt.xyz</a></p>
+<p class="meta">Version 1.1 · 26 December 2026 · Khalid Saidi · <a href="https://srcmnt.xyz">srcmnt.xyz</a></p>
 
 <div class="toc"><b>Contents</b>
 <ol>
@@ -67,6 +68,7 @@ footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);
 
 <h2 id="summary">1. Summary</h2>
 <p>SourceMint (SRCMNT) is an open-source, fixed-supply ERC-20 token deployed on Base mainnet. One million tokens were minted once at deployment; no further minting is possible, and the contract has no owner, administrator, pause switch or transfer fee.</p>
+<p>On 26 December 2026 the whole treasury, 890,000 SRCMNT or 89% of supply, was locked for good in <a href="./">The Bait</a>: a contract with no owner that pays out only to a signature from a key nobody has ever held.</p>
 <p>There was no ICO and no token sale. Supply enters circulation as rewards for merged contributions to the project's public repository. The distinguishing feature is not the token, which is deliberately ordinary, but the accounting around it: <strong>every transfer out of a project-controlled wallet must be recorded in a public ledger with a stated reason, and continuous integration re-verifies that ledger against the blockchain on every change and weekly.</strong> An unaccounted movement turns the repository's build red in public.</p>
 
 <h2 id="problem">2. The problem</h2>
@@ -106,7 +108,7 @@ footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);
 <tr><td>Rewards (allocated)</td><td>100,000</td><td>10%</td><td class="mono">0x1af3cBcE941a2AC9D987E853b5385b05c405E16F</td><td>Contributor rewards</td></tr>
 <tr><td>Liquidity</td><td>10,000</td><td>1%</td><td class="mono">0xffD6c93bB4749830DCD55a540E6800CEaBBfcFD8</td><td>ETH/SRCMNT pool on Aerodrome</td></tr>
 </table>
-<p>There is no vesting schedule, because there are no investors, founders' allocations or team tokens to vest — the entire supply sits in the two project wallets and the liquidity pool listed above. Every movement between them is recorded in the ledger described in the next section.</p>
+<p>There is no vesting schedule, because there are no investors, founders' allocations or team tokens to vest — the entire supply started in the two project wallets and the liquidity pool listed above. The table shows the original allocation. The treasury is now locked, and rewards have been paid from the rewards wallet since. Every movement out of a project wallet is recorded in the ledger described in the next section.</p>
 
 <h2 id="invariant">6. The accounting invariant</h2>
 <p>The project's central claim is narrow enough to be testable:</p>
@@ -127,7 +129,7 @@ footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);
 
 <h2 id="governance">9. Governance and control</h2>
 <p>There is no on-chain governance, no DAO and no voting token. The contract grants no one any authority over it — including its author — because it has no privileged functions at all.</p>
-<p>What remains discretionary is off-chain: which contributions are rewarded, and what the treasury does with the tokens it holds. That discretion belongs to the maintainer, and the accounting invariant is what constrains it: any exercise of it is visible, reasoned and machine-checked. Reward decisions and treasury activity are discussed in the open on GitHub.</p>
+<p>What remains discretionary is off-chain: which contributions are rewarded from the rewards wallet. The treasury is empty: nobody controls the coins locked in The Bait. That discretion belongs to the maintainer, and the accounting invariant is what constrains it: any exercise of it is visible, reasoned and machine-checked. Reward decisions and treasury activity are discussed in the open on GitHub.</p>
 
 <h2 id="roadmap">10. Roadmap</h2>
 <table>
@@ -135,7 +137,8 @@ footer{font-family:"Source Sans 3",sans-serif;font-size:.92rem;color:var(--dim);
 <tr><td>Q3 2026</td><td>Publish contributor reward policy</td><td>Done — <a href="https://github.com/khalidsaidi/sourcemint/blob/main/REWARDS.md">REWARDS.md</a></td></tr>
 <tr><td>Q3 2026</td><td>Public ledger and CI enforcement</td><td>Done</td></tr>
 <tr><td>Q3 2026</td><td>Treasury split and liquidity, both ledgered</td><td>Done</td></tr>
-<tr><td>Q4 2026</td><td>Begin distributing rewards to contributors</td><td>Open for contributions</td></tr>
+<tr><td>Q4 2026</td><td>Begin distributing rewards to contributors</td><td>Started October 2026</td></tr>
+<tr><td>Q4 2026</td><td>Treasury locked for good in The Bait</td><td>Done</td></tr>
 <tr><td>Q4 2026</td><td>Periodic treasury reports published on this site</td><td>Planned</td></tr>
 <tr><td>2027</td><td>Further tooling: reward claim scripts, permit-based claims</td><td>Planned</td></tr>
 </table>
