@@ -55,12 +55,13 @@ verify". They are now distinct:
 
 ## What this costs, and for how long
 
-At 1,000 blocks per page — the largest range free keyless endpoints serve —
-the token's history is about 16,300 requests and an hour.
+At 10,000 blocks per page, the largest range the free keyless endpoint serves,
+a complete pass on 26 December 2026 took about 3,300 requests and 26 minutes in
+CI. If the endpoint refuses that size, the scan drops to 1,000 blocks per page.
 
-Base produces roughly 317,000 blocks a day, so that grows by about eight
-minutes of scanning every week. Extrapolated, a complete pass passes GitHub
-Actions' six-hour job limit within about a year of 2026-11-16.
+Base was producing roughly 430,000 blocks a day that month, which adds two to
+three minutes of scanning every week. At that rate a pass outgrows the
+workflow's two-hour budget in about nine months.
 
 This is a known limit, not a solved problem. When it binds, the options are a
 keyed endpoint with larger ranges, or a committed checkpoint of the last
