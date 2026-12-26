@@ -3,9 +3,11 @@
 SourceMint's mission is to make open-source contribution visible and rewarded
 on-chain. There is no ICO, token sale, or airdrop: supply enters circulation as
 recognition for contributions to this repository. Once distributed, SRCMNT is
-an ordinary ERC-20 that holders may trade freely. Treasury operations — including
-any liquidity provision that keeps rewards liquid — are recorded in the ledger
-like every other movement.
+an ordinary ERC-20 that holders may trade freely.
+
+Rewards come from the rewards wallet. The treasury is not a source of rewards:
+its 890,000 SRCMNT were locked for good in [the Bait](https://srcmnt.xyz) on
+26 December 2026.
 
 ## The accounting invariant
 
