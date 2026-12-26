@@ -1,0 +1,13 @@
+{
+  "chainId": 11155111,
+  "note": "Rehearsal with a throwaway wallet and a test copy of the token. Not the mainnet bait.",
+  "bitcoinHeight": 981615,
+  "bitcoinHash": "0x00000000000000000001e2d05eb100966637c4a255694a9fdc953add01c88d72",
+  "heightCommittedIn": "4a1ff4004fab8f949a2f7075a549d1efe62f31f7",
+  "keyAddress": "0x55383A1795C24FB04A903508c4d2D8d42E1b289b",
+  "token": "0xd5096c8F7a8a414c7A2873e571C47E863F7c0476",
+  "bait": "0xA4111e68e77DA7eaC94eb81170Ab6CfC6F7aBe7D",
+  "lockTx": "0x8d4a3569de985aad330245701feb9b80de8bf329ff0dbb109be074861cc88c5e",
+  "armTx": "0x875b3069f9d97de140ff1d18c9028650d74ab9949e1894bb8050707f443507a4",
+  "armedAtUnix": 1798244892
+}

@@ -10,8 +10,8 @@ window.BAIT_CONFIG = {
   sepolia: {
     chainId: 11155111,
     explorer: "https://sepolia.etherscan.io",
-    token: "0x8c2B67EA395824Cc069F5e13b1d80E6016751a4A",
-    bait: null,
+    token: "0xd5096c8F7a8a414c7A2873e571C47E863F7c0476",
+    bait: "0xA4111e68e77DA7eaC94eb81170Ab6CfC6F7aBe7D",
     rpcs: ["https://ethereum-sepolia-rpc.publicnode.com", "https://sepolia.drpc.org", "https://sepolia.gateway.tenderly.co"],
   },
 };

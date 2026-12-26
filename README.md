@@ -27,6 +27,12 @@ python3 script/verify_key.py <bitcoin height> --contract <bait address> --rpc <r
 
 It fetches the block header from two explorers, checks its proof of work, rebuilds the key and compares it with the contract.
 
+## Sepolia rehearsal
+
+Test coins only. [`bait/rehearsal-sepolia.json`](bait/rehearsal-sepolia.json) has every address and transaction. On the page, add `?network=sepolia` to see it live.
+
+To deploy `Bait`, add `--skip-simulation` so the node sets the gas limit. Foundry's own estimate was about five times too low on Sepolia and the first try ran out of gas.
+
 ## The fine print
 
 - The contract is unaudited.

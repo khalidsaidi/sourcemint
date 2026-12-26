@@ -65,6 +65,7 @@ h2 { font-size: clamp(42px, 10.4vw, 168px); line-height: 0.86; margin-left: -0.0
 .idea .small { margin-top: 24px; font-weight: 700; }
 .key { flex-direction: column; margin-top: 40px; }
 pre { margin-top: 20px; padding: 18px 20px; background: var(--ink); color: var(--ground); font: 500 14px/1.6 "Martian Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-width: max-content; }
+pre code { font: inherit; }
 .fine h2 { font-size: clamp(42px, 7vw, 112px); }
 .fine ul { list-style: none; padding: 0; margin-top: 48px; max-width: 44em; }
 .fine li { padding: 16px 0; border-top: 2px solid var(--ink); font-size: clamp(18px, 1.5vw, 22px); }

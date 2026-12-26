@@ -150,7 +150,6 @@ function show(read) {
   if (root.dataset.state !== state) {
     root.dataset.state = state;
     spans($("headline"), HEADLINE[state]);
-    spans($("line"), LINE[state]);
     if (state === "qday") {
       $("caption").textContent = "Each bar was one bit. The lock is open.";
       $("record").hidden = true;
@@ -158,6 +157,8 @@ function show(read) {
     }
     document.querySelector('meta[name="theme-color"]').content = state === "qday" ? "#0B0B0B" : "#FFC400";
   }
+  const loaded = state === "unarmed" && read.balance >= BAIT_AMOUNT;
+  spans($("line"), loaded ? ["The bait is in.", "The clock hasn’t started."] : LINE[state]);
   if (state === "lost") facts($("facts"), [["Last try", utc(Date.now() / 1000)]]);
   if (state === "unarmed") facts($("facts"), [["In the trap", coins(read.balance)]]);
   if (state === "still") {
