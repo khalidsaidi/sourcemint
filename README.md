@@ -56,6 +56,8 @@ SRCMNT is a fixed-supply ERC-20 on Base: 1,000,000 coins, minted once, no owner,
 
 Every transfer out of a project wallet is listed with its reason in [`rewards/ledger.json`](rewards/ledger.json), and [CI checks that list against the chain](.github/workflows/ledger.yml). A missing entry fails the build in public. [Check it in your browser](https://srcmnt.xyz/verify.html), or read [how it works](docs/verification.md).
 
+To see the current on-chain balances of the project wallets, Bait and Aerodrome pool, run `python3 script/balances.py` (set `BASE_RPC_URL` to use a different Base RPC endpoint).
+
 ## Contracts
 
 | Contract | Network | Address |
